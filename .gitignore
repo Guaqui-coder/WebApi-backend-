@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+
+# SQLite database (se crea automaticamente al correr el proyecto)
+*.db
+*.db-shm
+*.db-wal
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Secrets (por si acaso)
+appsettings.local.json
+secrets.json
+
+# OS
+.DS_Store
+Thumbs.db
