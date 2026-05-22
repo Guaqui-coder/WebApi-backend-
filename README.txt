@@ -1,72 +1,64 @@
-MiApp Stock API - .NET 8 Web API
-COMO CORRER EL PROYECTO
+MiApp Stock API - .NET 8
 
-1. Abrir una terminal en la carpeta raiz del proyecto (donde esta MiApp.sln)
+COMO EJECUTAR
+
+1. Abrir terminal en la carpeta del proyecto
 
 2. Restaurar paquetes:
    dotnet restore
 
-3. Compilar:
-   dotnet build
-
-4. Correr la API:
+3. Ejecutar la API:
    dotnet run --project src/MiApp.WebApi
 
-5. Abrir Swagger en el navegador:
+4. Abrir Swagger:
    http://localhost:5000/swagger
 
 
-COMO PROBAR
------------
-1. Hacer POST /api/Auth/login con:
-   {
-     "email": "admin@test.com",
-     "password": "123456"
-   }
+LOGIN DE PRUEBA
 
-2. Copiar el token que devuelve
+POST /api/Auth/login
 
-3. Hacer clic en "Authorize" (arriba a la derecha en Swagger)
-   Pegar: Bearer <token>
+{
+  "email": "admin@test.com",
+  "password": "123456"
+}
 
-4. Ya se pueden usar todos los endpoints
+Copiar el token y usarlo en Authorize.
 
 
-ENDPOINTS DISPONIBLES
----------------------
-POST   /api/Auth/login
+ENDPOINTS
 
-GET    /api/Categories
-GET    /api/Categories/{id}
-POST   /api/Categories
-PUT    /api/Categories/{id}
-DELETE /api/Categories/{id}
+Auth
+- POST /api/Auth/login
 
-GET    /api/Products
-GET    /api/Products/{id}
-POST   /api/Products
-PUT    /api/Products/{id}
-DELETE /api/Products/{id}
+Categories
+- GET /api/Categories
+- GET /api/Categories/{id}
+- POST /api/Categories
+- PUT /api/Categories/{id}
+- DELETE /api/Categories/{id}
 
-
-DATOS DE PRUEBA (cargados automaticamente al iniciar)
-------------------------------------------------------
-Usuario:    admin@test.com / 123456
-Categorias: Electronica, Ropa, Alimentos
+Products
+- GET /api/Products
+- GET /api/Products/{id}
+- POST /api/Products
+- PUT /api/Products/{id}
+- DELETE /api/Products/{id}
 
 
-ESTRUCTURA DEL PROYECTO (Clean Architecture)
---------------------------------------------
-MiApp.Domain          -> Entidades y excepciones de dominio
-MiApp.Application     -> Casos de uso (Commands, Queries, Handlers, DTOs)
-MiApp.Infrastructure  -> EF Core, SQLite, Repositorios, JWT
-MiApp.WebApi          -> Controllers, Program.cs, configuracion
+TECNOLOGIAS USADAS
+
+- ASP.NET Core 8
+- Entity Framework Core
+- SQLite
+- JWT
+- MediatR
+- Swagger
 
 
-TECNOLOGIAS
------------
-- ASP.NET Core 8 (Controllers)
-- Entity Framework Core 8 + SQLite
-- MediatR 12 (CQRS)
-- JWT Bearer Authentication
-- Swagger / Swashbuckle
+ESTRUCTURA
+
+- MiApp.Domain
+- MiApp.Application
+- MiApp.Infrastructure
+- MiApp.WebApi
